@@ -1,0 +1,252 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:DAS.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="DAS.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="DAS数据能谱分析"
+        Width="1200" Height="800">
+    
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+    
+    <!-- 主布局: 水平分割器 (1:4 比例) -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- 左侧控制面板: 20% -->
+            <ColumnDefinition Width="1*" MinWidth="200"/>
+            <!-- 右侧绘图区域: 80% -->
+            <ColumnDefinition Width="4*" MinWidth="600"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- 左侧控制面板 -->
+        <ScrollViewer Grid.Column="0"  VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+                
+                <!-- 文件选择组件 -->
+                <Border  BorderThickness="1" CornerRadius="4" Margin="0,0,0,10" >
+                    <StackPanel Margin="10">
+                        <TextBlock Text="文件选择" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                        
+                        <!-- 数据源选择 -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="数据源:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox Grid.Column="1" SelectedIndex="0">
+                                <ComboBoxItem Content="本地文件夹"/>
+                                <ComboBoxItem Content="SMB网络共享"/>
+                            </ComboBox>
+                        </Grid>
+                        
+                        <!-- 文件夹选择 -->
+                        <Button Content="选择文件夹" Margin="0,0,0,10" HorizontalAlignment="Stretch"/>
+                        
+                        <!-- 时间筛选 -->
+                        <TextBlock Text="时间筛选" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="开始时间:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                            <DatePicker Grid.Row="0" Grid.Column="1" Margin="0,0,0,5"/>
+                            
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="结束时间:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <DatePicker Grid.Row="1" Grid.Column="1"/>
+                        </Grid>
+                        
+                        <!-- 文件类型筛选 -->
+                        <Grid Margin="0,10,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="文件类型:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox Grid.Column="1" SelectedIndex="0">
+                                <ComboBoxItem Content="全部"/>
+                                <ComboBoxItem Content="tdms"/>
+                                <ComboBoxItem Content="dat"/>
+                                <ComboBoxItem Content="dat715"/>
+                            </ComboBox>
+                        </Grid>
+                        
+                        <!-- 刷新按钮 -->
+                        <Button Content="刷新文件列表" Margin="0,10,0,10" HorizontalAlignment="Stretch"/>
+                        
+                        <!-- 文件列表 -->
+                        <TextBlock Text="文件列表:" FontWeight="SemiBold" Margin="0,5,0,5"/>
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="找到 0 个文件" Foreground="#666666" FontSize="11"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Content="全选" Padding="5,2" Margin="0,0,5,0" FontSize="11"/>
+                                <Button Content="取消" Padding="5,2" FontSize="11"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <Border  BorderThickness="1" Height="250">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel Margin="5">
+                                    <!-- 文件复选框列表 (动态生成) -->
+                                    <CheckBox Content="示例文件_20250101_120000.tdms" Margin="0,2"/>
+                                    <CheckBox Content="示例文件_20250101_120010.tdms" Margin="0,2"/>
+                                    <CheckBox Content="示例文件_20250101_120020.tdms" Margin="0,2"/>
+                                    <!-- 更多文件... -->
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 统一参数设定组件 -->
+                <Border  BorderThickness="1" CornerRadius="4" >
+                    <StackPanel Margin="10">
+                        <TextBlock Text="参数设定" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                        
+                        <!-- 光纤范围设定 -->
+                        <Grid Margin="0,5,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="光纤起点/m" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="1" Text="0.0" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="2" Text="光纤终点/m" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="3" Text="0.0"/>
+                        </Grid>
+                        
+                        <!-- DAS提取深度范围设定 -->
+                        <Grid Margin="0,5,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="A靶点深度/m" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="1" Text="1800" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="2" Text="B靶点深度/m" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="3" Text="2400"/>
+                        </Grid>
+                        
+                        <!-- 控制参数行1: 显示频段、数据抽稀、光纤校深 -->
+                        <Grid Margin="0,10,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="显示频段:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="0" Margin="0,0,0,5">
+                                <ComboBoxItem Content="智能频段选取"/>
+                                <ComboBoxItem Content="0-1 Hz"/>
+                                <ComboBoxItem Content="1-2 Hz"/>
+                                <ComboBoxItem Content="2-5 Hz"/>
+                                <ComboBoxItem Content="5-10 Hz"/>
+                                <ComboBoxItem Content="10-20 Hz"/>
+                                <ComboBoxItem Content="20-30 Hz"/>
+                                <ComboBoxItem Content="30-50 Hz"/>
+                                <ComboBoxItem Content="50-100 Hz"/>
+                                <ComboBoxItem Content="100-500 Hz"/>
+                            </ComboBox>
+                            
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="数据抽稀间隙" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="1" Margin="0,0,0,5"/>
+                            
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="光纤校深/m" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Text=""/>
+                        </Grid>
+                        
+                        <!-- 自定义色标范围 -->
+                        <Grid Margin="0,5,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="色标下限" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="1" Text="自动" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="2" Text="色标上限" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBox Grid.Column="3" Text="自动"/>
+                        </Grid>
+                        
+                        <!-- 压力计数据设置 -->
+                        <Grid Margin="0,10,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0" Content="显示压力折线图" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="1" Text="压力计数据:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <TextBlock Grid.Column="2" Text="未选择" VerticalAlignment="Center" FontStyle="Italic" Foreground="#666666"/>
+                            <Button Grid.Column="3" Content="选择文件夹" Padding="8,4"/>
+                        </Grid>
+                        
+                        <!-- 按钮行 -->
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Button Grid.Column="0" Content="预览" Background="#4a7abc" 
+                                    FontWeight="Bold" Margin="0,0,5,0" HorizontalAlignment="Stretch"/>
+                            <Button Grid.Column="1" Content="数据清除" Background="#dc3545"  
+                                    FontWeight="Bold" Margin="5,0,5,0" HorizontalAlignment="Stretch"/>
+                            <Button Grid.Column="2" Content="数据保存" Background="#28a745"  
+                                    FontWeight="Bold" Margin="5,0,5,0" HorizontalAlignment="Stretch"/>
+                            <Button Grid.Column="3" Content="传递到反演二" Background="#6f42c1" 
+                                    FontWeight="Bold" Margin="5,0,0,0" HorizontalAlignment="Stretch"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- 右侧绘图区域 -->
+        <Grid Grid.Column="1" Background="#f5f5f5">
+            <Border Margin="10" BorderBrush="#cccccc" BorderThickness="1" Background="White">
+                <Grid>
+                    <!-- 绘图区域占位符 -->
+                    <TextBlock Text="绘图区域" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                               Foreground="#999999" FontSize="24"/>
+                    
+                    <!-- 进度条 (隐藏，需要时显示) -->
+                    <ProgressBar Height="30" VerticalAlignment="Bottom" Margin="20" 
+                                 IsVisible="False" Value="0" Maximum="100"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+    
+</Window>
+
+
