@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAS.Library", "DAS.Library\DAS.Library.csproj", "{D00B6754-3806-43CA-BF2F-E0D14A458583}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAS.UniTest", "DAS.UniTest\DAS.UniTest.csproj", "{93A60DB4-BA65-48F7-B28B-963C2D653660}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAS", "DAS\DAS.csproj", "{D38E9722-BF7C-43F8-AC4C-B42F5470F717}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D00B6754-3806-43CA-BF2F-E0D14A458583}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D00B6754-3806-43CA-BF2F-E0D14A458583}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D00B6754-3806-43CA-BF2F-E0D14A458583}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D00B6754-3806-43CA-BF2F-E0D14A458583}.Release|Any CPU.Build.0 = Release|Any CPU
+		{93A60DB4-BA65-48F7-B28B-963C2D653660}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93A60DB4-BA65-48F7-B28B-963C2D653660}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93A60DB4-BA65-48F7-B28B-963C2D653660}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93A60DB4-BA65-48F7-B28B-963C2D653660}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D38E9722-BF7C-43F8-AC4C-B42F5470F717}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D38E9722-BF7C-43F8-AC4C-B42F5470F717}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D38E9722-BF7C-43F8-AC4C-B42F5470F717}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D38E9722-BF7C-43F8-AC4C-B42F5470F717}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
